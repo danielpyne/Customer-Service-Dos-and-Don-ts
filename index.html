@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Client Care & Customer Service for Hair Professionals — Interactive Infographic</title>
+<style>
+  :root{
+    --fg:#0b0b0c; --bg:#ffffff; --muted:#4b4e53; --border:#dcdcdc;
+    --radius:16px; --gap:16px; --accent:#9fbcd4;
+    --p1:#E7F2FF; --p2:#F2E9FF; --p3:#FFF3D9; --p4:#EAF7F1; --p5:#FFECEE; --p6:#F1F5E8;
+  }
+  html,body{height:100%;}
+  body{margin:0; font-family:"Perpetua", Georgia, serif; color:var(--fg); background:var(--bg); line-height:1.6;}
+  .bg{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      radial-gradient(900px 600px at 18% 18%, rgba(0,0,0,.05), transparent 60%),
+      radial-gradient(900px 600px at 82% 82%, rgba(0,0,0,.04), transparent 55%),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.03) 0 1px, transparent 1px 16px);
+    opacity:.55;}
+  .wrap{position:relative; z-index:1; width:min(1140px,100%); margin:0 auto;
+    padding:clamp(14px,2.5vw,28px); display:grid; gap:var(--gap);}
+  header{border:1px solid var(--border); border-radius:var(--radius); background:rgba(255,255,255,.9); backdrop-filter:blur(3px); padding:20px;}
+  h1,h2,h3{font-family:"Alta-Regular", Georgia, serif; font-weight:400; margin:0 0 6px 0;}
+  h1{font-size:clamp(24px,3.4vw,36px);} h2{font-size:clamp(18px,2.2vw,24px);} h3{font-size:18px;}
+  .muted{color:var(--muted); font-size:14px;}
+  .panel{border:1px solid var(--border); border-radius:var(--radius); background:#fff; padding:14px;}
+  .grid{display:grid; gap:var(--gap);} .grid-2{grid-template-columns:1.05fr .95fr;} @media(max-width:980px){.grid-2{grid-template-columns:1fr;}}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:var(--gap);}
+  .card{border:1px solid var(--border); border-radius:var(--radius); background:var(--p1); padding:14px; position:relative; overflow:hidden;
+        transition:transform .25s, box-shadow .25s;}
+  .card:hover{transform:translateY(-4px); box-shadow:0 10px 20px rgba(0,0,0,.08);}
+  .card.p2{background:var(--p2);} .card.p3{background:var(--p3);} .card.p4{background:var(--p4);} .card.p5{background:var(--p5);} .card.p6{background:var(--p6);}
+
+  /* Iconography (pure CSS) */
+  .figure{height:160px; border-radius:12px; border:1px solid var(--border); background:#fff; margin-bottom:8px; position:relative; overflow:hidden;}
+  .badge{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:120px; height:120px; border-radius:50%; border:2px solid #0b0b0c;}
+  .badge .tick{position:absolute; left:36px; top:58px; width:20px; height:40px; border-right:6px solid #0b0b0c; border-bottom:6px solid #0b0b0c; transform:rotate(40deg);}
+  .stopwatch{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:100px; height:100px; border:2px solid #0b0b0c; border-radius:50%;}
+  .stopwatch::before{content:""; position:absolute; top:-16px; left:50%; transform:translateX(-50%); width:24px; height:12px; border:2px solid #0b0b0c; border-radius:6px;}
+  .stopwatch::after{content:""; position:absolute; left:50%; top:50%; width:2px; height:32px; background:#0b0b0c; transform:translate(-50%,-50%) rotate(20deg); transform-origin:bottom center;}
+  .price{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:120px; height:80px; border:2px solid #0b0b0c; border-radius:10px;}
+  .price::before{content:"£"; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-family:"Alta-Regular", Georgia, serif; font-size:34px;}
+  .handshake{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:140px; height:60px; border:2px solid #0b0b0c; border-radius:12px;}
+  .handshake::before,.handshake::after{content:""; position:absolute; top:-2px; width:46px; height:20px; border:2px solid #0b0b0c; border-radius:8px; background:#fff;}
+  .handshake::before{left:6px;} .handshake::after{right:6px;}
+  .gift{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:80px; height:60px; border:2px solid #0b0b0c; border-radius:6px;}
+  .gift::before{content:""; position:absolute; left:50%; top:-16px; transform:translateX(-50%); width:18px; height:18px; border:2px solid #0b0b0c; border-radius:50%;}
+  .gift::after{content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:2px; height:60px; background:#0b0b0c;}
+  .shelf{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:120px; height:6px; background:#0b0b0c;}
+  .bottle{position:absolute; bottom:22px; width:18px; height:40px; border:2px solid #0b0b0c; border-radius:4px; background:#fff;}
+  .bottle:before{content:""; position:absolute; top:-10px; left:3px; width:10px; height:10px; border:2px solid #0b0b0c; border-radius:2px;}
+  .b1{left:calc(50% - 40px);} .b2{left:calc(50% - 9px);} .b3{left:calc(50% + 22px);}
+
+  /* UI bits */
+  .tip{border:1px dashed rgba(0,0,0,.28); border-radius:999px; padding:2px 8px; font-size:12px; cursor:help;}
+  .tooltip{position:fixed; z-index:3; background:#fff; border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:13px; box-shadow:0 6px 18px rgba(0,0,0,.12); max-width:280px; display:none;}
+  .row{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+  .tabs{display:flex; gap:8px; flex-wrap:wrap;}
+  .tab{flex:1 1 180px; display:flex; align-items:center; justify-content:center; gap:10px; padding:10px 14px; border:1px solid var(--border);
+       border-radius:12px; background:#fafafa; cursor:pointer; user-select:none; transition:transform .2s, box-shadow .2s;}
+  .tab:hover{transform:translateY(-2px); box-shadow:0 6px 14px rgba(0,0,0,.08);}
+  .tab.active{background:#fff; outline:2px solid var(--accent);}
+  .views{position:relative;} .view{display:none; animation:fade .25s ease;} .view.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+  details{border:1px solid var(--border); border-radius:12px; background:#fff; padding:10px 12px;}
+  summary{list-style:none; cursor:pointer;} summary::-webkit-details-marker{display:none;} summary .sumline{display:flex; align-items:center; gap:8px;} .caret{transition:transform .25s;} details[open] .caret{transform:rotate(90deg);}
+  .matrix{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;} .cell{border:1px solid var(--border); border-radius:12px; padding:10px; text-align:center; background:#fafafa; cursor:pointer;}
+  .cell[data-state='stop']{background:#ffecee;} .cell[data-state='caution']{background:#fff3d9;} .cell[data-state='go']{background:#eaf7f1;}
+  .checklist{display:grid; gap:10px;} .check{display:flex; gap:10px; align-items:center; padding:10px 12px; border:1px solid var(--border); border-radius:12px; background:#fff;}
+  .progress{width:100%; height:10px; background:#f0f0f0; border-radius:999px; overflow:hidden; border:1px solid var(--border);} .bar{height:100%; width:0%; background:var(--accent); transition:width .35s;}
+  .controls{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
+  .controls input, .controls select{padding:8px; border-radius:10px; border:1px solid var(--border); min-width:160px;}
+  .btn{font:inherit; background:#111; color:#fff; border:0; border-radius:12px; padding:8px 12px; cursor:pointer;}
+
+  .pill{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border:1px solid var(--border); border-radius:999px; background:#fff; font-size:13px;}
+  .kbd{font-family:ui-monospace, Menlo, Consolas, monospace; font-size:12px; padding:1px 6px; border:1px solid #bbb; border-radius:6px; background:#f8f8f8;}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+  <header>
+    <h1>Client Care & Customer Service for Hair Professionals</h1>
+    <p class="muted">Consultation, agreeing the service/time/price, maintaining the look, building relationships, encouraging repeat business, and boosting retail — in one interactive, brand‑aligned guide. No images used.</p>
+  </header>
+
+  <section class="panel">
+    <div class="tabs">
+      <div class="tab active" data-target="#t-consult">Consultation</div>
+      <div class="tab" data-target="#t-agree">Agree Service · Time · Price</div>
+      <div class="tab" data-target="#t-maintain">Maintain Style & Aftercare</div>
+      <div class="tab" data-target="#t-relations">Client Relations</div>
+      <div class="tab" data-target="#t-repeat">Repeat Business</div>
+      <div class="tab" data-target="#t-retail">Retail Sales</div>
+    </div>
+    <div class="views">
+      <!-- Consultation -->
+      <div class="view active" id="t-consult">
+        <div class="cards">
+          <div class="card p1">
+            <div class="figure">
+              <div class="badge"><div class="tick"></div></div>
+            </div>
+            <h3>Consultation blueprint</h3>
+            <ul>
+              <li>Open with name, preferences, and <em>desired outcome</em>.</li>
+              <li>Check <strong>hair history</strong>, sensitivities, time available, budget.</li>
+              <li>Align expectations with visuals (mood board or examples).</li>
+              <li>Explain options, maintenance, and home care up‑front.</li>
+            </ul>
+            <p class="pill"><span class="kbd">Pro‑tip</span> Use reflective listening: “So you’re aiming for… did I get that right?”</p>
+          </div>
+          <div class="card p3">
+            <h3>Mini script</h3>
+            <details><summary><span class="sumline"><span class="caret">▶</span> Openers</span></summary>
+              <p>“Hi [Name], welcome back! What are we hoping to achieve today?”</p>
+              <p>“Any changes since last time — products, sensitivities, or schedule?”</p>
+            </details>
+            <details><summary><span class="sumline"><span class="caret">▶</span> Clarify & Set Expectations</span></summary>
+              <p>“To get that look, we’ll need X visits and Y at‑home steps; does that suit your routine and budget?”</p>
+            </details>
+          </div>
+          <div class="card p4">
+            <h3>Notes & records</h3>
+            <ul>
+              <li>Record formula, timing, tools used.</li>
+              <li>Capture lifestyle cues (e.g., gym, swimming, time to style).</li>
+              <li>Set a review point for next visit.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agree service/time/price -->
+      <div class="view" id="t-agree">
+        <div class="cards">
+          <div class="card p2">
+            <div class="figure">
+              <div class="stopwatch"></div>
+            </div>
+            <h3>Agree the plan</h3>
+            <ul>
+              <li><strong>Service:</strong> steps and techniques you’ll use.</li>
+              <li><strong>Time:</strong> estimated duration + change‑over.</li>
+              <li><strong>Price:</strong> itemised or package; confirm before starting.</li>
+            </ul>
+          </div>
+          <div class="card p6">
+            <h3>Estimate helper</h3>
+            <div class="controls">
+              <label class="muted">Cut (mins)</label><input type="number" id="tCut" value="45" min="0">
+              <label class="muted">Colour (mins)</label><input type="number" id="tColour" value="60" min="0">
+              <label class="muted">Finish (mins)</label><input type="number" id="tFinish" value="30" min="0">
+              <button class="btn" id="calcTime">Total time</button>
+            </div>
+            <p id="timeOut" class="muted">Enter an estimate and tap “Total time”.</p>
+          </div>
+          <div class="card p5">
+            <div class="figure">
+              <div class="price"></div>
+            </div>
+            <h3>Transparent pricing</h3>
+            <ul>
+              <li>Show price ranges at booking; confirm final before service.</li>
+              <li>Offer options (good / better / best) to match budget.</li>
+              <li>Note surcharges (extra time, products) in advance.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Maintain style & aftercare -->
+      <div class="view" id="t-maintain">
+        <div class="cards">
+          <div class="card p4">
+            <h3>Maintain the style</h3>
+            <ul>
+              <li>Map out <strong>maintenance intervals</strong> (e.g., 6–8 weeks cut; 4–6 colour refresh).</li>
+              <li>Demonstrate <strong>at‑home styling</strong> in the mirror; record steps.</li>
+              <li>Recommend <strong>2–3 products</strong> that directly support the style goal.</li>
+            </ul>
+          </div>
+          <div class="card p3">
+            <h3>Aftercare plan generator</h3>
+            <div class="controls">
+              <label class="muted">Goal</label>
+              <select id="goalSel">
+                <option>Frizz control</option>
+                <option>Volume & lift</option>
+                <option>Colour longevity</option>
+                <option>Scalp care</option>
+              </select>
+              <button class="btn" id="planBtn">Generate</button>
+            </div>
+            <p id="planOut" class="muted">Pick a goal and tap “Generate”.</p>
+          </div>
+          <div class="card p1">
+            <h3>Service continuation</h3>
+            <div class="matrix" id="matrix">
+              <div class="cell" data-state="go">Happy & comfortable<br><strong>✅ Continue</strong></div>
+              <div class="cell" data-state="caution">Unsure about length/colour<br><strong>⚠️ Review & adjust</strong></div>
+              <div class="cell" data-state="stop">Allergic reaction / discomfort<br><strong>❌ Stop & assess</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client relations -->
+      <div class="view" id="t-relations">
+        <div class="cards">
+          <div class="card p2">
+            <div class="figure">
+              <div class="handshake"></div>
+            </div>
+            <h3>Build trust</h3>
+            <ul>
+              <li>Learn names, preferences, & topics to revisit.</li>
+              <li>Be punctual; communicate delays early.</li>
+              <li>Ask for feedback during and after the service.</li>
+            </ul>
+          </div>
+          <div class="card p6">
+            <h3>Handling concerns</h3>
+            <details><summary><span class="sumline"><span class="caret">▶</span> 3‑step approach</span></summary>
+              <ol>
+                <li><strong>Listen</strong> fully without interruption.</li>
+                <li><strong>Align</strong>: “I can see why that’s frustrating.”</li>
+                <li><strong>Resolve</strong>: propose options, agree next steps.</li>
+              </ol>
+            </details>
+            <details><summary><span class="sumline"><span class="caret">▶</span> Example phrases</span></summary>
+              <p>“Let’s tweak the layers now while you’re here.”</p>
+              <p>“I’ll check in tomorrow to make sure it’s sitting right.”</p>
+            </details>
+          </div>
+          <div class="card p5">
+            <h3>Accessibility & comfort</h3>
+            <ul>
+              <li>Offer quieter slots; check neck/shoulder comfort.</li>
+              <li>Provide cape options; manage temperature and scents.</li>
+              <li>Clear pathways and communicate touch points.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Repeat business -->
+      <div class="view" id="t-repeat">
+        <div class="cards">
+          <div class="card p3">
+            <div class="figure">
+              <div class="gift"></div>
+            </div>
+            <h3>Encourage repeat visits</h3>
+            <ul>
+              <li>Rebook before they leave (offer ideal dates).</li>
+              <li>Loyalty nudges: points, refer‑a‑friend, bundles.</li>
+              <li>Post‑visit follow‑up (SMS/email with care tips).</li>
+            </ul>
+          </div>
+          <div class="card p4">
+            <h3>Rebooking impact calculator</h3>
+            <div class="controls">
+              <label class="muted">Clients/week</label><input type="number" id="cWeek" value="30" min="0">
+              <label class="muted">Avg spend (£)</label><input type="number" id="avgSpend" value="55" min="0">
+              <label class="muted">Rebook rate (%)</label><input type="number" id="rebook" value="40" min="0" max="100">
+              <button class="btn" id="calcRebook">Estimate / month</button>
+            </div>
+            <p id="rebookOut" class="muted">Enter your numbers and tap “Estimate / month”.</p>
+          </div>
+          <div class="card p1">
+            <h3>Keep in touch</h3>
+            <ul>
+              <li>Automated reminders & “we miss you” messages.</li>
+              <li>Seasonal campaigns tied to style goals.</li>
+              <li>Share useful content, not just promos.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Retail sales -->
+      <div class="view" id="t-retail">
+        <div class="cards">
+          <div class="card p2">
+            <div class="figure">
+              <div class="shelf"></div>
+              <div class="bottle b1"></div><div class="bottle b2"></div><div class="bottle b3"></div>
+            </div>
+            <h3>Retail basics</h3>
+            <ul>
+              <li>Recommend <strong>solutions</strong>, not products (“to keep your fringe lifted…”).</li>
+              <li>Limit to the <strong>few that matter</strong> for their goal.</li>
+              <li>Demonstrate usage and quantity before they leave.</li>
+            </ul>
+          </div>
+          <div class="card p6">
+            <h3>Bundle builder</h3>
+            <div class="controls">
+              <label class="muted">Goal</label>
+              <select id="retGoal">
+                <option>Smooth & anti‑frizz</option>
+                <option>Volume & texture</option>
+                <option>Colour care</option>
+                <option>Scalp health</option>
+              </select>
+              <label class="muted">Budget (£)</label><input type="number" id="retBudget" value="60" min="0">
+              <button class="btn" id="buildBundle">Build</button>
+            </div>
+            <p id="bundleOut" class="muted">Pick a goal and budget, then “Build”.</p>
+          </div>
+          <div class="card p5">
+            <h3>Objection handling</h3>
+            <details><summary><span class="sumline"><span class="caret">▶</span> “I’ll think about it.”</span></summary>
+              <p>“Absolutely — here’s a simple two‑step routine you can start with. Shall I add the mini size today?”</p>
+            </details>
+            <details><summary><span class="sumline"><span class="caret">▶</span> “It’s too expensive.”</span></summary>
+              <p>“Let’s prioritise — this one protects your colour and saves you a salon visit. We can skip the rest.”</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Checklist -->
+  <section class="panel">
+    <div class="row"><h2>Client Care Checklist</h2><span class="muted" id="progText">0% complete</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="checklist" id="checklist"></div>
+  </section>
+
+  <!-- Quick Quiz -->
+  <section class="panel">
+    <h2>Quick Check</h2>
+    <p><strong>Q1:</strong> The most effective time to ask for a rebooking is…</p>
+    <div>
+      <button class="btn quiz" data-ans="correct">Before the client leaves the chair</button>
+      <button class="btn quiz" data-ans="wrong">In a generic email next month</button>
+      <button class="btn quiz" data-ans="wrong">Only if they ask</button>
+    </div>
+    <div id="q1" class="muted" style="margin-top:8px;"></div>
+  </section>
+
+  <footer>Interactive infographic · No images · Brand‑aligned muted design · Works on GitHub Pages & Genially</footer>
+</div>
+
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+
+<script>
+  // Tabs
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      t.classList.add('active');
+      document.querySelector(t.dataset.target).classList.add('active');
+    });
+  });
+  // Tooltips
+  const tip=document.getElementById('tooltip'); let tipActive=null;
+  function showTip(el,x,y){ tip.textContent=el.getAttribute('data-tip'); tip.style.display='block'; tip.style.left=(x+12)+'px'; tip.style.top=(y+12)+'px'; }
+  function hideTip(){ tip.style.display='none'; }
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('.tip'); if(t){tipActive=t; showTip(t,e.clientX,e.clientY);} });
+  document.addEventListener('mousemove',e=>{ if(tipActive) showTip(tipActive,e.clientX,e.clientY); });
+  document.addEventListener('mouseout',e=>{ if(e.target.closest('.tip')){tipActive=null; hideTip();} });
+
+  // Time calculator
+  document.getElementById('calcTime').addEventListener('click',()=>{
+    const t = (+document.getElementById('tCut').value||0) + (+document.getElementById('tColour').value||0) + (+document.getElementById('tFinish').value||0);
+    document.getElementById('timeOut').textContent = 'Estimated total: ' + t + ' mins';
+  });
+
+  // Aftercare plan generator
+  document.getElementById('planBtn').addEventListener('click',()=>{
+    const g=document.getElementById('goalSel').value;
+    const MAP={
+      'Frizz control':'Sulfate‑free cleanse · Condition with smoothing agents · Heat protectant · Microfiber towel & cool finish.',
+      'Volume & lift':'Lightweight cleanse · Root‑lift spray · Round‑brush technique · Avoid heavy oils at roots.',
+      'Colour longevity':'Colour‑safe shampoo · UV/heat protectant · Wash 2–3x weekly · Cool water rinse.',
+      'Scalp care':'Gentle cleanse · Avoid tight styles · Targeted tonic · Review for sensitivity triggers.'
+    };
+    document.getElementById('planOut').textContent = MAP[g] || 'Personalised plan will appear here.';
+  });
+
+  // Service decision matrix toggle
+  const states=['stop','caution','go'];
+  document.querySelectorAll('#matrix .cell').forEach(c=>{
+    c.addEventListener('click',()=>{
+      const i=states.indexOf(c.dataset.state); const n=(i+1)%states.length; c.dataset.state=states[n];
+      c.querySelector('strong').textContent = states[n]==='go'?'✅ Continue':(states[n]==='caution'?'⚠️ Review & adjust':'❌ Stop & assess');
+    });
+  });
+
+  // Rebooking calculator
+  document.getElementById('calcRebook').addEventListener('click',()=>{
+    const clients=+document.getElementById('cWeek').value||0;
+    const spend=+document.getElementById('avgSpend').value||0;
+    const rate=(+document.getElementById('rebook').value||0)/100;
+    const weeks=4.33;
+    const estimate = clients * rate * spend * weeks;
+    document.getElementById('rebookOut').textContent = 'Est. retained revenue/month: £' + estimate.toFixed(0);
+  });
+
+  // Bundle builder
+  document.getElementById('buildBundle').addEventListener('click',()=>{
+    const goal=document.getElementById('retGoal').value;
+    const budget=+document.getElementById('retBudget').value||0;
+    const PLANS={
+      'Smooth & anti‑frizz':['Smoothing shampoo','Moisture mask','Heat protectant'],
+      'Volume & texture':['Volumising shampoo','Root‑lift spray','Lightweight mousse'],
+      'Colour care':['Colour‑safe shampoo','Bond sealer','UV shield spray'],
+      'Scalp health':['Gentle shampoo','Scalp tonic','Leave‑in conditioner']
+    };
+    const items = (PLANS[goal]||[]);
+    const per = (budget>0 && items.length)? ' (~£'+Math.max(10,Math.floor(budget/items.length))+ ' ea avg)': '';
+    document.getElementById('bundleOut').textContent = items.join(' · ') + per;
+  });
+
+  // Checklist
+  const ITEMS=[
+    'Confirm name & desired outcome at start',
+    'Record hair history & sensitivities',
+    'Agree service, time, and price before starting',
+    'Demonstrate at‑home styling steps',
+    'Offer 2–3 targeted product recommendations',
+    'Ask for rebooking before they leave',
+    'Send aftercare & next‑visit reminder',
+    'Follow up and log feedback'
+  ];
+  const KEY='client_care_check_v1'; const list=document.getElementById('checklist'); const bar=document.getElementById('bar'); const prog=document.getElementById('progText');
+  function render(){
+    const saved=JSON.parse(localStorage.getItem(KEY)||'[]'); list.innerHTML='';
+    ITEMS.forEach((t,i)=>{ const row=document.createElement('div'); row.className='check';
+      const box=document.createElement('input'); box.type='checkbox'; box.id='c'+i; box.checked=!!saved[i];
+      box.addEventListener('change',save); row.appendChild(box);
+      const lab=document.createElement('label'); lab.htmlFor='c'+i; lab.textContent=t; row.appendChild(lab); list.appendChild(row); });
+    update();
+  }
+  function save(){ const boxes=[...list.querySelectorAll('input[type="checkbox"]')].map(b=>b.checked); localStorage.setItem(KEY, JSON.stringify(boxes)); update(); }
+  function update(){ const boxes=[...list.querySelectorAll('input[type="checkbox"]')]; const checked=boxes.filter(b=>b.checked).length; const pct=Math.round((checked/boxes.length)*100); bar.style.width=pct+'%'; prog.textContent=pct+'% complete'; }
+  render();
+
+  // Quiz
+  document.querySelectorAll('button.quiz').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const out=document.getElementById('q1');
+      if(btn.dataset.ans==='correct'){ out.textContent='✅ Correct — strike while the experience is fresh and the style is sitting perfectly.'; }
+      else{ out.textContent='❌ Not quite — ask while they’re in the chair and aligned on maintenance intervals.'; }
+    });
+  });
+</script>
+</body>
+</html>
